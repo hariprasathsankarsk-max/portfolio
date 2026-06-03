@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hariprasath Sankar — Finance & Treasury Professional</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --accent: #d9b07a;
+      --dark: #052e16;
+      --dark-2: #14532d;
+      --text-muted: #a8a29e;
+      --surface: #faf6ee;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #fdfbf7;
+      color: #1c1917;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      background: rgba(5, 46, 22, 0.97);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff !important;
+      letter-spacing: -0.3px;
+    }
+    .navbar-brand span { color: #d9b07a; }
+    .nav-link {
+      color: #a8a29e !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fff !important; }
+
+    /* ── Hero ── */
+    #hero {
+      background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #166534 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 75% 40%, rgba(217,176,122,0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 80%, rgba(34,197,94,0.1) 0%, transparent 50%);
+    }
+    /* subtle grid lines */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(217,176,122,0.15);
+      border: 1px solid rgba(217,176,122,0.4);
+      color: #d9b07a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 99px;
+      margin-bottom: 1.4rem;
+    }
+    .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-name {
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 400;
+      color: #bbf7d0;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title strong { color: #fde68a; font-weight: 600; }
+    .hero-desc {
+      font-size: 0.975rem;
+      color: #a8a29e;
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .hero-links { margin-bottom: 2rem; }
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #a8a29e;
+      font-size: 0.83rem;
+      text-decoration: none;
+      margin-right: 1.4rem;
+      margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+    .hero-links a:hover { color: #e7e5e4; }
+    .hero-links i { font-size: 0.95rem; color: #d9b07a; }
+    .btn-hero-primary {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 0.72rem 1.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-hero-primary:hover { background: #15803d; color: #fff; transform: translateY(-2px); }
+    .btn-hero-ghost {
+      background: transparent;
+      color: #d6d3d1;
+      border: 1px solid rgba(214,211,209,0.25);
+      padding: 0.72rem 1.7rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: 0.75rem;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-hero-ghost:hover { border-color: rgba(255,255,255,0.5); color: #fff; transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-card-stack {
+      position: relative;
+      width: 280px;
+      height: 280px;
+    }
+    .hero-avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #14532d 0%, #d9b07a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.5rem;
+      margin: 0 auto;
+      box-shadow: 0 0 80px rgba(34,197,94,0.2), 0 0 30px rgba(217,176,122,0.2);
+      border: 3px solid rgba(255,255,255,0.1);
+      position: relative;
+      z-index: 2;
+      top: 40px;
+    }
+    .hero-float-badge {
+      position: absolute;
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.78rem;
+      color: #e7e5e4;
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 3;
+    }
+    .hero-float-badge i { color: #d9b07a; margin-right: 0.3rem; }
+    .badge-pos-1 { top: 10px; right: 0; }
+    .badge-pos-2 { bottom: 20px; left: 0; }
+    .badge-pos-3 { bottom: 70px; right: -10px; }
+
+    /* ── Sections ── */
+    section { padding: 5rem 0; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #16a34a;
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: #052e16;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+    }
+    .section-sub {
+      color: #57534e;
+      font-size: 1rem;
+      max-width: 560px;
+    }
+    .section-divider {
+      width: 44px;
+      height: 4px;
+      background: linear-gradient(90deg, #22c55e, #d9b07a);
+      border-radius: 2px;
+      margin: 0.9rem 0 3rem;
+    }
+
+    /* ── About ── */
+    #about { background: var(--surface); }
+    .about-stat {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+      border: 1px solid #e7e0d4;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .about-stat:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(34,197,94,0.1); }
+    .about-stat .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #16a34a;
+      line-height: 1;
+    }
+    .about-stat .label { font-size: 0.78rem; color: #78716c; margin-top: 0.3rem; font-weight: 500; }
+
+    /* ── Skills ── */
+    .skill-group { margin-bottom: 2.25rem; }
+    .skill-group-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #57534e;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .skill-group-title i { color: #16a34a; }
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.38rem 0.9rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0.25rem;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: default;
+    }
+    .skill-badge:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    .badge-blue   { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+    .badge-green  { background: #dcfce7; color: #052e16; border-color: #6ee7b7; }
+    .badge-gold   { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .badge-slate  { background: #faf6ee; color: #44403c; border-color: #d6c9b0; }
+    .badge-teal   { background: #f0fdf4; color: #065f46; border-color: #a7f3d0; }
+
+    /* ── Experience ── */
+    #experience { background: var(--surface); }
+    .exp-timeline { position: relative; padding-left: 2rem; }
+    .exp-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.45rem;
+      top: 0.5rem;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #22c55e 0%, #d6c9b0 100%);
+      border-radius: 2px;
+    }
+    .exp-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.45rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 3px solid #fdfbf7;
+      box-shadow: 0 0 0 2px #22c55e;
+    }
+    .exp-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      border: 1px solid #e7e0d4;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .exp-card:hover {
+      box-shadow: 0 10px 36px rgba(34,197,94,0.1);
+      transform: translateY(-3px);
+    }
+    .exp-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.25rem; }
+    .exp-title { font-size: 1.1rem; font-weight: 700; color: #052e16; }
+    .exp-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 99px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .exp-badge.internship { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .exp-company { font-size: 0.9rem; color: #16a34a; font-weight: 600; margin-bottom: 0.3rem; }
+    .exp-date { font-size: 0.78rem; color: #a8a29e; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.3rem; }
+    .exp-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.875rem;
+      color: #57534e;
+      margin-bottom: 0.45rem;
+      line-height: 1.6;
+    }
+    .exp-bullet i { color: #22c55e; margin-top: 3px; flex-shrink: 0; font-size: 0.75rem; }
+    .exp-tools { margin-top: 1rem; }
+    .exp-tool-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: #faf6ee;
+      color: #57534e;
+      border: 1px solid #e7e0d4;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin: 0.2rem 0.2rem 0 0;
+    }
+
+    /* ── Education ── */
+    .edu-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      border: 1px solid #e7e0d4;
+      margin-bottom: 1.25rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .edu-card:hover { box-shadow: 0 8px 28px rgba(34,197,94,0.08); transform: translateY(-2px); }
+    .edu-top { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .edu-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #16a34a, #d9b07a);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+    .edu-degree { font-size: 1.1rem; font-weight: 700; color: #052e16; margin-bottom: 0.2rem; }
+    .edu-school { font-size: 0.88rem; color: #16a34a; font-weight: 600; margin-bottom: 0.25rem; }
+    .edu-date { font-size: 0.78rem; color: #a8a29e; margin-bottom: 0.85rem; }
+    .edu-bullet { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.85rem; color: #57534e; margin-bottom: 0.35rem; line-height: 1.55; }
+    .edu-bullet i { color: #16a34a; margin-top: 2px; flex-shrink: 0; font-size: 0.75rem; }
+    .thesis-box {
+      background: linear-gradient(135deg, #f0fdf4, #fef9ee);
+      border: 1px solid #d9b07a;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+    }
+    .thesis-box .thesis-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #16a34a;
+      margin-bottom: 0.35rem;
+    }
+    .thesis-box p { font-size: 0.85rem; color: #292524; margin: 0; line-height: 1.5; }
+
+    /* ── Languages ── */
+    #languages { background: var(--surface); }
+    .lang-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      border: 1px solid #e7e0d4;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .lang-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(34,197,94,0.1); }
+    .lang-flag { font-size: 2.4rem; margin-bottom: 0.6rem; }
+    .lang-name { font-size: 1rem; font-weight: 700; color: #052e16; margin-bottom: 0.25rem; }
+    .lang-level { font-size: 0.78rem; font-weight: 600; color: #16a34a; }
+    .lang-bar-track { height: 5px; background: #e7e0d4; border-radius: 99px; margin-top: 0.75rem; }
+    .lang-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #22c55e, #d9b07a); transition: width 0.6s ease; }
+
+    /* ── Contact ── */
+    #contact { background: var(--dark); }
+    #contact .section-title { color: #fff; }
+    #contact .section-sub { color: #a8a29e; }
+    #contact .section-label { color: #d9b07a; }
+    #contact .section-divider { background: linear-gradient(90deg, #22c55e, #d9b07a); }
+    .contact-info-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact-info-icon {
+      width: 46px; height: 46px;
+      background: rgba(217,176,122,0.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #d9b07a; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-info-item a { color: #d6d3d1; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .contact-info-item a:hover { color: #fff; }
+    .contact-info-item span { color: #78716c; font-size: 0.73rem; display: block; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .contact-form-wrapper {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .contact-form-wrapper .form-control {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #e7e5e4;
+      border-radius: 8px;
+    }
+    .contact-form-wrapper .form-control::placeholder { color: #57534e; }
+    .contact-form-wrapper .form-control:focus {
+      background: rgba(255,255,255,0.09);
+      border-color: #d9b07a;
+      color: #e7e5e4;
+      box-shadow: 0 0 0 3px rgba(217,176,122,0.2);
+    }
+    .contact-form-wrapper label { color: #a8a29e; font-size: 0.83rem; font-weight: 600; }
+    .btn-contact {
+      background: linear-gradient(135deg, #16a34a, #052e16);
+      color: #fff; border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 8px; font-weight: 700; font-size: 0.9rem; width: 100%;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-contact:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); color: #fff; }
+    .btn-contact:disabled { opacity: 0.5; }
+
+    /* ── Footer ── */
+    footer {
+      background: #021a0a;
+      padding: 2rem 0;
+      text-align: center;
+      color: #57534e;
+      font-size: 0.83rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    footer a { color: #78716c; text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: #a8a29e; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">HS<span>.</span></a>
+      <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-tag">Open to Opportunities</div>
+          <h1 class="hero-name">Hariprasath<br>Sankar</h1>
+          <p class="hero-title"><strong>Treasury & Financial Analysis</strong> · MSc Finance Student</p>
+          <p class="hero-desc">
+            Finance postgraduate at Technical University of Košice with hands-on treasury experience at
+            Holcim. Skilled in SAP ERP, financial reporting, reconciliations, and corporate finance operations.
+            Seeking entry-level treasury or financial analyst roles.
+          </p>
+          <div class="hero-links">
+            <a href="mailto:hariprasath.sankar.sk@gmail.com"><i class="bi bi-envelope-fill"></i> hariprasath.sankar.sk@gmail.com</a>
+            <a href="https://www.linkedin.com/in/hariprasath-sankar" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> linkedin.com/in/hariprasath-sankar</a>
+            <a href="tel:+421902044751"><i class="bi bi-telephone-fill"></i> +421 902 044 751</a>
+            <a href="#"><i class="bi bi-geo-alt-fill"></i> Košice, Slovakia</a>
+          </div>
+          <a href="#experience" class="btn-hero-primary"><i class="bi bi-briefcase-fill"></i> View Experience</a>
+          <a href="#contact" class="btn-hero-ghost"><i class="bi bi-send-fill"></i> Get in Touch</a>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+          <div class="hero-card-stack">
+            <div class="hero-float-badge badge-pos-1"><i class="bi bi-building"></i>Holcim · Treasury Intern</div>
+            <div class="hero-avatar">📊</div>
+            <div class="hero-float-badge badge-pos-2"><i class="bi bi-mortarboard-fill"></i>MSc Finance · TUKE</div>
+            <div class="hero-float-badge badge-pos-3"><i class="bi bi-bar-chart-fill"></i>SAP ERP · Excel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">Who I am</div>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-divider"></div>
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-7">
+          <p class="fs-6 text-secondary lh-lg mb-3">
+            I'm a finance postgraduate student at the Technical University of Košice, combining academic
+            depth in banking and investment with practical corporate finance experience. My treasury
+            internship at <strong class="text-dark">Holcim</strong> gave me direct exposure to multinational
+            financial operations — processing transactions in SAP ERP, supporting reconciliations, and
+            collaborating with cross-functional teams on reporting workflows.
+          </p>
+          <p class="fs-6 text-secondary lh-lg mb-3">
+            My academic work is grounded in quantitative methods: my master's thesis applies regression
+            analysis to model the impact of FDI on economic growth in Slovakia across crisis and non-crisis
+            periods (2004–2020), using R Studio for econometric modelling and data analysis.
+          </p>
+          <p class="fs-6 text-secondary lh-lg">
+            I bring strong analytical thinking, process orientation, and a multilingual profile across four
+            languages — ready to add value in international corporate finance environments.
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="number">2+</div>
+                <div class="label">Finance Internships</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="number">4</div>
+                <div class="label">Languages Spoken</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="number">MSc</div>
+                <div class="label">Finance, Banking & Investment</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="number">FDI</div>
+                <div class="label">Master's Thesis Research</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Skills ── -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">What I work with</div>
+      <h2 class="section-title">Skills & Tools</h2>
+      <div class="section-divider"></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-group">
+            <div class="skill-group-title"><i class="bi bi-graph-up-arrow"></i>Financial Skills</div>
+            <span class="skill-badge badge-green">Treasury Operations</span>
+            <span class="skill-badge badge-green">Financial Analysis</span>
+            <span class="skill-badge badge-green">Financial Reporting</span>
+            <span class="skill-badge badge-green">Reconciliation</span>
+            <span class="skill-badge badge-green">Accounts Payable</span>
+            <span class="skill-badge badge-green">Accounts Receivable</span>
+            <span class="skill-badge badge-green">Corporate Documentation</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-group">
+            <div class="skill-group-title"><i class="bi bi-pc-display"></i>Technical Tools</div>
+            <span class="skill-badge badge-blue">Microsoft Excel</span>
+            <span class="skill-badge badge-blue">Google Sheets</span>
+            <span class="skill-badge badge-blue">SAP ERP</span>
+            <span class="skill-badge badge-blue">ServiceNow / SNOW</span>
+            <span class="skill-badge badge-blue">Google Drive</span>
+            <span class="skill-badge badge-blue">UiPath (Beginner)</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-group">
+            <div class="skill-group-title"><i class="bi bi-bar-chart-line"></i>Analytical Tools</div>
+            <span class="skill-badge badge-gold">R Studio</span>
+            <span class="skill-badge badge-gold">Regression Analysis</span>
+            <span class="skill-badge badge-gold">Econometric Modelling</span>
+            <span class="skill-badge badge-gold">Statistical Forecasting</span>
+            <span class="skill-badge badge-gold">Data Analysis</span>
+            <span class="skill-badge badge-gold">AI Tools for Productivity</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-group">
+            <div class="skill-group-title"><i class="bi bi-people-fill"></i>Soft Skills</div>
+            <span class="skill-badge badge-teal">Cross-functional Collaboration</span>
+            <span class="skill-badge badge-teal">Process Documentation</span>
+            <span class="skill-badge badge-teal">Team Communication</span>
+            <span class="skill-badge badge-teal">Research & Analysis</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-group">
+            <div class="skill-group-title"><i class="bi bi-globe2"></i>Domain Knowledge</div>
+            <span class="skill-badge badge-slate">International Trade</span>
+            <span class="skill-badge badge-slate">Export–Import Management</span>
+            <span class="skill-badge badge-slate">Corporate Finance</span>
+            <span class="skill-badge badge-slate">Banking & Investment</span>
+            <span class="skill-badge badge-slate">GST & Trade Compliance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Experience ── -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-label">Work History</div>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-divider"></div>
+      <div class="row">
+        <div class="col-lg-9">
+          <div class="exp-timeline">
+
+            <!-- Holcim -->
+            <div class="exp-item">
+              <div class="exp-card">
+                <div class="exp-header">
+                  <div class="exp-title">Treasury Intern</div>
+                  <span class="exp-badge internship">Internship</span>
+                </div>
+                <div class="exp-company"><i class="bi bi-building me-1"></i>Holcim</div>
+                <div class="exp-date"><i class="bi bi-calendar3"></i>March 2026 – April 2026 · Košice, Slovakia</div>
+                <div class="exp-bullet"><i class="bi bi-check-circle-fill"></i>Assisted in treasury and financial operations within an international corporate environment, supporting day-to-day finance workflows.</div>
+                <div class="exp-bullet"><i class="bi bi-check-circle-fill"></i>Supported reporting, reconciliation, and financial documentation activities across treasury and finance teams.</div>
+                <div class="exp-bullet"><i class="bi bi-check-circle-fill"></i>Utilized SAP ERP, Google Sheets, and ServiceNow to process and document treasury transactions, financial records, and operational requests in a multinational setting.</div>
+                <div class="exp-bullet"><i class="bi bi-check-circle-fill"></i>Collaborated with treasury and finance teams to streamline documentation processes and improve reporting turnaround efficiency.</div>
+                <div class="exp-tools">
+                  <span class="exp-tool-tag">SAP ERP</span>
+                  <span class="exp-tool-tag">Google Sheets</span>
+                  <span class="exp-tool-tag">ServiceNow</span>
+                  <span class="exp-tool-tag">Financial Reporting</span>
+                  <span class="exp-tool-tag">Reconciliation</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- R.M. Enterprises -->
+            <div class="exp-item">
+              <div class="exp-card">
+                <div class="exp-header">
+                  <div class="exp-title">Business Operator Trainee</div>
+                  <span class="exp-badge">Traineeship</span>
+                </div>
+                <div class="exp-company"><i class="bi bi-shop me-1"></i>R.M. Enterprises</div>
+                <div class="exp-date"><i class="bi bi-calendar3"></i>June 2024 – July 2024</div>
+                <div class="exp-bullet"><i class="bi bi-check-circle-fill"></i>Assisted in the business operations department with material sourcing and purchasing activities.</div>
+                <div class="exp-bullet"><i class="bi bi-check-circle-fill"></i>Maintained documentation of raw material inputs, outputs, and finished goods inventory.</div>
+                <div class="exp-bullet"><i class="bi bi-check-circle-fill"></i>Managed financial and production records using Google Sheets to support operational decision-making.</div>
+                <div class="exp-tools">
+                  <span class="exp-tool-tag">Google Sheets</span>
+                  <span class="exp-tool-tag">Procurement</span>
+                  <span class="exp-tool-tag">Inventory Tracking</span>
+                  <span class="exp-tool-tag">Operations Documentation</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Education ── -->
+  <section id="education">
+    <div class="container">
+      <div class="section-label">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+      <div class="section-divider"></div>
+
+      <!-- Master's -->
+      <div class="edu-card">
+        <div class="edu-top">
+          <div class="edu-icon"><i class="bi bi-bank2"></i></div>
+          <div class="flex-grow-1">
+            <div class="edu-degree">Master's in Finance, Banking and Investment</div>
+            <div class="edu-school">Technical University of Košice, Slovakia</div>
+            <div class="edu-date"><i class="bi bi-calendar3 me-1"></i>September 2024 – August 2026</div>
+            <div class="edu-bullet"><i class="bi bi-dot"></i>Ability to conduct research, analyze problems, and apply results in practical financial situations.</div>
+            <div class="edu-bullet"><i class="bi bi-dot"></i>Knowledge of modern economic and financial theories — banking, investment analysis, and capital markets.</div>
+            <div class="edu-bullet"><i class="bi bi-dot"></i>Skills in financial analysis, data analysis, and forecasting using statistical tools including R Studio.</div>
+            <div class="thesis-box">
+              <div class="thesis-label"><i class="bi bi-journal-text me-1"></i>Master's Thesis</div>
+              <p><strong>Foreign Direct Investment and Economic Growth in Slovakia (2004–2020)</strong><br>
+              Conducting regression analysis on the impact of FDI on economic growth during crisis and non-crisis periods, applying econometric modelling in R Studio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bachelor's -->
+      <div class="edu-card">
+        <div class="edu-top">
+          <div class="edu-icon"><i class="bi bi-mortarboard-fill"></i></div>
+          <div class="flex-grow-1">
+            <div class="edu-degree">Bachelor of Commerce in International Business</div>
+            <div class="edu-school">Government Arts College Coimbatore (Autonomous), India</div>
+            <div class="edu-date"><i class="bi bi-calendar3 me-1"></i>June 2021 – May 2024</div>
+            <div class="edu-bullet"><i class="bi bi-dot"></i>Curriculum focused on international trade, including export–import management, shipping, GST, and global commerce practices.</div>
+            <div class="edu-bullet"><i class="bi bi-dot"></i>Department emphasizes research, workshops, and seminars to develop practical skills and industry knowledge in international business.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Languages ── -->
+  <section id="languages">
+    <div class="container">
+      <div class="section-label">Communication</div>
+      <h2 class="section-title">Languages</h2>
+      <div class="section-divider"></div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-sm-3">
+          <div class="lang-card">
+            <div class="lang-flag">🇮🇳</div>
+            <div class="lang-name">Tamil</div>
+            <div class="lang-level">Native</div>
+            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-3">
+          <div class="lang-card">
+            <div class="lang-flag">🇬🇧</div>
+            <div class="lang-name">English</div>
+            <div class="lang-level">Fluent — Professional</div>
+            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:90%"></div></div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-3">
+          <div class="lang-card">
+            <div class="lang-flag">🇮🇳</div>
+            <div class="lang-name">Malayalam</div>
+            <div class="lang-level">Intermediate</div>
+            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:55%"></div></div>
+          </div>
+        </div>
+        <div class="col-6 col-sm-3">
+          <div class="lang-card">
+            <div class="lang-flag">🇸🇰</div>
+            <div class="lang-name">Slovak</div>
+            <div class="lang-level">Beginner</div>
+            <div class="lang-bar-track"><div class="lang-bar-fill" style="width:20%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">Let's connect</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="section-divider"></div>
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <p style="font-size:0.95rem;line-height:1.75;color:#94a3b8;margin-bottom:1.75rem;">
+            I'm actively looking for entry-level treasury, financial analyst, or corporate finance roles.
+            If you have an opportunity or would like to connect, feel free to reach out.
+          </p>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div><span>Email</span><a href="mailto:hariprasath.sankar.sk@gmail.com">hariprasath.sankar.sk@gmail.com</a></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div><span>Phone</span><a href="tel:+421902044751">+421 902 044 751</a></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-linkedin"></i></div>
+            <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/hariprasath-sankar" target="_blank" rel="noopener">linkedin.com/in/hariprasath-sankar</a></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div><span>Location</span><a href="#">Jedlikova 13, 04011 Košice, Slovakia</a></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="contact-form-wrapper">
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="contactName">Your Name</label>
+                  <input type="text" id="contactName" name="name" class="form-control" placeholder="Jane Smith" required maxlength="200">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="contactEmail">Email Address</label>
+                  <input type="email" id="contactEmail" name="email" class="form-control" placeholder="jane@example.com" required maxlength="200">
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="contactMessage">Message</label>
+                  <textarea id="contactMessage" name="message" class="form-control" rows="5" placeholder="Tell me about the opportunity…" required maxlength="5000"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-contact" id="contactBtn">
+                    <span id="contactBtnText"><i class="bi bi-send-fill me-2"></i>Send Message</span>
+                  </button>
+                  <div id="contactStatus" class="mt-2 text-center" style="font-size:0.875rem;"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <p class="mb-1">Hosted on Azure Static Web Apps</p>
+      <p class="mb-0">© 2026 Hariprasath Sankar · <a href="https://www.linkedin.com/in/hariprasath-sankar" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Replace with your Formspree form ID
+    const FORMSPREE_ID = 'YOUR_FORM_ID';
+
+    document.getElementById('contactForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('contactBtn');
+      const status = document.getElementById('contactStatus');
+      const btnText = document.getElementById('contactBtnText');
+
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending…';
+      status.textContent = '';
+
+      try {
+        const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name:    document.getElementById('contactName').value,
+            email:   document.getElementById('contactEmail').value,
+            message: document.getElementById('contactMessage').value,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || data.errors) throw new Error('Form error');
+
+        status.innerHTML = '<span style="color:#86efac;"><i class="bi bi-check-circle-fill me-1"></i>Message sent! I\'ll get back to you soon.</span>';
+        document.getElementById('contactForm').reset();
+      } catch {
+        status.innerHTML = '<span style="color:#f87171;"><i class="bi bi-exclamation-circle-fill me-1"></i>Failed to send. Please email me directly.</span>';
+      } finally {
+        btn.disabled = false;
+        btnText.innerHTML = '<i class="bi bi-send-fill me-2"></i>Send Message';
+      }
+    });
+  </script>
+</body>
+</html>
